@@ -1,5 +1,6 @@
 import React from "react"
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { canIndex, ogAlt, siteDescription, siteTitle, siteUrl } from '@/lib/site'
 import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -12,38 +13,21 @@ const inter = localFont({
   variable: '--font-inter',
 })
 
-const siteUrl = "https://www.alumnix.com.ar"
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#090B1B" }
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Alumnix | Software de Gestión Escolar para Argentina",
-    template: "%s | Alumnix",
-  },
-  description:
-    "Software de gestión escolar para Argentina. Centralizá notas, asistencia, boletines, sanciones, mensajes y calendario en una sola plataforma.",
-  alternates: {
-    canonical: siteUrl,
-  },
+  title: { default: siteTitle, template: "%s | Alumnix" },
+  description: siteDescription,
+  applicationName: "Alumnix",
+  alternates: { canonical: siteUrl },
   openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "Alumnix",
-    title: "Alumnix | Software de Gestión Escolar para Argentina",
-    description:
-      "Notas, asistencia, sanciones, mensajería y calendario escolar — todo en un solo lugar. Diseñado para escuelas argentinas.",
-    locale: "es_AR",
+    type: "website", url: siteUrl, siteName: "Alumnix", title: siteTitle,
+    description: siteDescription, locale: "es_AR",
+    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: ogAlt }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Alumnix | Software de Gestión Escolar para Argentina",
-    description:
-      "Notas, asistencia, sanciones, mensajería y calendario escolar — todo en un solo lugar.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription, images: [{ url: `${siteUrl}/opengraph-image`, alt: ogAlt }] },
+  robots: { index: canIndex(), follow: canIndex() },
 }
 
 const jsonLd = {
@@ -55,25 +39,28 @@ const jsonLd = {
       url: siteUrl,
       name: "Alumnix",
       alternateName: "Alumnix Gestión Escolar",
+      inLanguage: "es-AR",
     },
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "Alumnix",
       url: siteUrl,
-      logo: `${siteUrl}/icon.png`,
+      logo: `${siteUrl}/brand/alumnix-logo.png`,
       areaServed: "AR",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "sales",
         areaServed: "AR",
         availableLanguage: "Spanish",
+        email: "contacto@alumnix.com.ar",
       },
     },
     {
       "@type": "SoftwareApplication",
       name: "Alumnix",
       url: siteUrl,
+      inLanguage: "es-AR",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
       description:
@@ -97,8 +84,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground">Saltar al contenido</a>
         {children}
-        <Analytics />
+        {(process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview") && <Analytics />}
       </body>
     </html>
   )

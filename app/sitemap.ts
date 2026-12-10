@@ -1,12 +1,7 @@
 import type { MetadataRoute } from "next"
+import { canIndex, siteUrl } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://www.alumnix.com.ar",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ]
+  // No inventar una fecha de actualización en cada build.
+  return canIndex() ? [{ url: siteUrl, changeFrequency: "monthly", priority: 1 }] : []
 }

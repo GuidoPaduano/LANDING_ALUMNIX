@@ -2,12 +2,19 @@
 
 import { useEffect, useId, useRef, useState } from "react"
 import Image, { type StaticImageData } from "next/image"
+import dynamic from "next/dynamic"
 import useEmblaCarousel from "embla-carousel-react"
 import { ArrowLeft, ArrowRight, Maximize2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { ProductImageDialog, type ExpandedScreenshot } from "@/components/product-image-dialog"
+import { recordConversionEvent } from "@/lib/conversion-events"
+import type { ExpandedScreenshot } from "@/components/product-image-dialog"
+
+const ProductImageDialog = dynamic(() => import("@/components/product-image-dialog").then((module) => module.ProductImageDialog), {
+  ssr: false,
+  loading: () => <p className="sr-only" role="status">Abriendo captura…</p>,
+})
 
 export type ProductScreenshot = { src: StaticImageData; alt: string }
 export type ProductSlide = {
@@ -67,6 +74,7 @@ export function ProductCarousel({ slides }: { slides: ProductSlide[] }) {
                         aria-label={`Ampliar captura: ${slide.title}`}
                         aria-haspopup="dialog"
                         onClick={(event) => {
+                          recordConversionEvent("product_screenshot_expand", { location: "plataforma", element: `screenshot-${index}`, interaction: "open" })
                           openerRef.current = event.currentTarget
                           setExpandedScreenshot({ ...slide.desktop, title: slide.title })
                         }}
@@ -78,6 +86,7 @@ export function ProductCarousel({ slides }: { slides: ProductSlide[] }) {
                           draggable={false}
                           sizes="(min-width: 1280px) 646px, (min-width: 1024px) calc(56vw - 58px), (min-width: 768px) 672px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
                           preload={index === 0}
+                          fetchPriority={index === 0 ? "high" : undefined}
                           className="object-contain"
                         />
                         <span className="absolute bottom-2 right-2 flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium text-foreground shadow-brand" aria-hidden="true">
@@ -108,7 +117,7 @@ export function ProductCarousel({ slides }: { slides: ProductSlide[] }) {
           </Button>
         </div>
       </div>
-      <ProductImageDialog screenshot={expandedScreenshot} onClose={() => setExpandedScreenshot(null)} openerRef={openerRef} />
+      {expandedScreenshot && <ProductImageDialog screenshot={expandedScreenshot} onClose={() => setExpandedScreenshot(null)} openerRef={openerRef} />}
     </>
   )
 }

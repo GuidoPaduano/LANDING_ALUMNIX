@@ -1,0 +1,719 @@
+{
+  "date": "2026-12-10",
+  "environment": "Local production build, localhost loopback; after perfil público simulado con ALLOW_INDEXING=true, sin Vercel Analytics local. No son datos de campo.",
+  "measurements": [
+    {
+      "name": "before-desktop",
+      "tool": "13.8.0",
+      "formFactor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "fcpMs": 305.9564,
+      "lcpMs": 625.9564,
+      "tbtMs": 0,
+      "cls": 0,
+      "transferBytes": 634718,
+      "requestCount": 22,
+      "scriptTransferBytes": 195498,
+      "consoleErrors": [
+        {
+          "source": "network",
+          "description": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "sourceLocation": {
+            "type": "source-location",
+            "url": "http://127.0.0.1:3000/_vercel/insights/script.js",
+            "urlProvider": "network",
+            "line": 0,
+            "column": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "before-mobile",
+      "tool": "13.8.0",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "fcpMs": 1056.7636,
+      "lcpMs": 1056.7636,
+      "tbtMs": 3,
+      "cls": 0,
+      "transferBytes": 651867,
+      "requestCount": 24,
+      "scriptTransferBytes": 195498,
+      "consoleErrors": [
+        {
+          "source": "network",
+          "description": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "sourceLocation": {
+            "type": "source-location",
+            "url": "http://127.0.0.1:3000/_vercel/insights/script.js",
+            "urlProvider": "network",
+            "line": 0,
+            "column": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "after-desktop",
+      "tool": "13.8.0",
+      "formFactor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 283.9971,
+      "lcpMs": 303.9971,
+      "tbtMs": 0,
+      "cls": 0,
+      "transferBytes": 633902,
+      "requestCount": 21,
+      "scriptTransferBytes": 197499,
+      "consoleErrors": []
+    },
+    {
+      "name": "after-mobile",
+      "tool": "13.8.0",
+      "formFactor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 1054.2509,
+      "lcpMs": 1054.2509,
+      "tbtMs": 0,
+      "cls": 0,
+      "transferBytes": 651389,
+      "requestCount": 23,
+      "scriptTransferBytes": 197499,
+      "consoleErrors": []
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "documentWidth": 320,
+      "pageWidth": 320,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 989.953125,
+          "width": 320
+        },
+        {
+          "id": "funcionalidades",
+          "height": 2152.5625,
+          "width": 320
+        },
+        {
+          "id": "diferencial",
+          "height": 2061.5625,
+          "width": 320
+        },
+        {
+          "id": "comunidad",
+          "height": 1727.171875,
+          "width": 320
+        },
+        {
+          "id": "seguridad",
+          "height": 1165.171875,
+          "width": 320
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 1239.171875,
+          "width": 320
+        },
+        {
+          "id": "filosofia",
+          "height": 633.5625,
+          "width": 320
+        },
+        {
+          "id": "faq",
+          "height": 1200.78125,
+          "width": 320
+        },
+        {
+          "id": "contacto",
+          "height": 1735.5625,
+          "width": 320
+        },
+        {
+          "id": "footer",
+          "height": 293,
+          "width": 320
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "documentWidth": 375,
+      "pageWidth": 375,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 985.9375,
+          "width": 375
+        },
+        {
+          "id": "funcionalidades",
+          "height": 1919.78125,
+          "width": 375
+        },
+        {
+          "id": "diferencial",
+          "height": 1818.171875,
+          "width": 375
+        },
+        {
+          "id": "comunidad",
+          "height": 1607.171875,
+          "width": 375
+        },
+        {
+          "id": "seguridad",
+          "height": 1188.171875,
+          "width": 375
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 1094.78125,
+          "width": 375
+        },
+        {
+          "id": "filosofia",
+          "height": 605.5625,
+          "width": 375
+        },
+        {
+          "id": "faq",
+          "height": 1068.390625,
+          "width": 375
+        },
+        {
+          "id": "contacto",
+          "height": 1631.171875,
+          "width": 375
+        },
+        {
+          "id": "footer",
+          "height": 261,
+          "width": 375
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "documentWidth": 390,
+      "pageWidth": 390,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 961.5625,
+          "width": 390
+        },
+        {
+          "id": "funcionalidades",
+          "height": 1859.78125,
+          "width": 390
+        },
+        {
+          "id": "diferencial",
+          "height": 1790.171875,
+          "width": 390
+        },
+        {
+          "id": "comunidad",
+          "height": 1607.171875,
+          "width": 390
+        },
+        {
+          "id": "seguridad",
+          "height": 1203.171875,
+          "width": 390
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 1094.78125,
+          "width": 390
+        },
+        {
+          "id": "filosofia",
+          "height": 577.5625,
+          "width": 390
+        },
+        {
+          "id": "faq",
+          "height": 1068.390625,
+          "width": 390
+        },
+        {
+          "id": "contacto",
+          "height": 1611.171875,
+          "width": 390
+        },
+        {
+          "id": "footer",
+          "height": 261,
+          "width": 390
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "documentWidth": 430,
+      "pageWidth": 430,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 949.921875,
+          "width": 430
+        },
+        {
+          "id": "funcionalidades",
+          "height": 1831.78125,
+          "width": 430
+        },
+        {
+          "id": "diferencial",
+          "height": 1714.171875,
+          "width": 430
+        },
+        {
+          "id": "comunidad",
+          "height": 1542.78125,
+          "width": 430
+        },
+        {
+          "id": "seguridad",
+          "height": 1210.78125,
+          "width": 430
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 1066.78125,
+          "width": 430
+        },
+        {
+          "id": "filosofia",
+          "height": 545.171875,
+          "width": 430
+        },
+        {
+          "id": "faq",
+          "height": 1020.390625,
+          "width": 430
+        },
+        {
+          "id": "contacto",
+          "height": 1554.78125,
+          "width": 430
+        },
+        {
+          "id": "footer",
+          "height": 261,
+          "width": 430
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "documentWidth": 768,
+      "pageWidth": 768,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 986.390625,
+          "width": 768
+        },
+        {
+          "id": "funcionalidades",
+          "height": 1229.75,
+          "width": 768
+        },
+        {
+          "id": "diferencial",
+          "height": 1610.75,
+          "width": 768
+        },
+        {
+          "id": "comunidad",
+          "height": 966.875,
+          "width": 768
+        },
+        {
+          "id": "seguridad",
+          "height": 1197.75,
+          "width": 768
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 1020.875,
+          "width": 768
+        },
+        {
+          "id": "filosofia",
+          "height": 473.75,
+          "width": 768
+        },
+        {
+          "id": "faq",
+          "height": 1010.875,
+          "width": 768
+        },
+        {
+          "id": "contacto",
+          "height": 1319.75,
+          "width": 768
+        },
+        {
+          "id": "footer",
+          "height": 229,
+          "width": 768
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "documentWidth": 1024,
+      "pageWidth": 1024,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 731.484375,
+          "width": 1024
+        },
+        {
+          "id": "funcionalidades",
+          "height": 956.75,
+          "width": 1024
+        },
+        {
+          "id": "diferencial",
+          "height": 1220.65625,
+          "width": 1024
+        },
+        {
+          "id": "comunidad",
+          "height": 931.828125,
+          "width": 1024
+        },
+        {
+          "id": "seguridad",
+          "height": 743.484375,
+          "width": 1024
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 681.65625,
+          "width": 1024
+        },
+        {
+          "id": "filosofia",
+          "height": 384,
+          "width": 1024
+        },
+        {
+          "id": "faq",
+          "height": 852,
+          "width": 1024
+        },
+        {
+          "id": "contacto",
+          "height": 950,
+          "width": 1024
+        },
+        {
+          "id": "footer",
+          "height": 125,
+          "width": 1024
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "documentWidth": 1280,
+      "pageWidth": 1280,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 719.328125,
+          "width": 1280
+        },
+        {
+          "id": "funcionalidades",
+          "height": 898.65625,
+          "width": 1280
+        },
+        {
+          "id": "diferencial",
+          "height": 1048.65625,
+          "width": 1280
+        },
+        {
+          "id": "comunidad",
+          "height": 672,
+          "width": 1280
+        },
+        {
+          "id": "seguridad",
+          "height": 784,
+          "width": 1280
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 653.65625,
+          "width": 1280
+        },
+        {
+          "id": "filosofia",
+          "height": 356,
+          "width": 1280
+        },
+        {
+          "id": "faq",
+          "height": 852,
+          "width": 1280
+        },
+        {
+          "id": "contacto",
+          "height": 930,
+          "width": 1280
+        },
+        {
+          "id": "footer",
+          "height": 125,
+          "width": 1280
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "documentWidth": 1440,
+      "pageWidth": 1440,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 719.328125,
+          "width": 1440
+        },
+        {
+          "id": "funcionalidades",
+          "height": 898.65625,
+          "width": 1440
+        },
+        {
+          "id": "diferencial",
+          "height": 1048.65625,
+          "width": 1440
+        },
+        {
+          "id": "comunidad",
+          "height": 672,
+          "width": 1440
+        },
+        {
+          "id": "seguridad",
+          "height": 784,
+          "width": 1440
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 653.65625,
+          "width": 1440
+        },
+        {
+          "id": "filosofia",
+          "height": 356,
+          "width": 1440
+        },
+        {
+          "id": "faq",
+          "height": 852,
+          "width": 1440
+        },
+        {
+          "id": "contacto",
+          "height": 930,
+          "width": 1440
+        },
+        {
+          "id": "footer",
+          "height": 125,
+          "width": 1440
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "documentWidth": 1920,
+      "pageWidth": 1920,
+      "h1Count": 1,
+      "missingAnchors": [],
+      "layoutScore": 1,
+      "accessibility": 100,
+      "sections": [
+        {
+          "id": "plataforma",
+          "height": 719.328125,
+          "width": 1920
+        },
+        {
+          "id": "funcionalidades",
+          "height": 898.65625,
+          "width": 1920
+        },
+        {
+          "id": "diferencial",
+          "height": 1048.65625,
+          "width": 1920
+        },
+        {
+          "id": "comunidad",
+          "height": 672,
+          "width": 1920
+        },
+        {
+          "id": "seguridad",
+          "height": 784,
+          "width": 1920
+        },
+        {
+          "id": "Empezar es más simple de lo que parece.",
+          "height": 653.65625,
+          "width": 1920
+        },
+        {
+          "id": "filosofia",
+          "height": 356,
+          "width": 1920
+        },
+        {
+          "id": "faq",
+          "height": 852,
+          "width": 1920
+        },
+        {
+          "id": "contacto",
+          "height": 930,
+          "width": 1920
+        },
+        {
+          "id": "footer",
+          "height": 125,
+          "width": 1920
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 7,
+      "critical": 1,
+      "total": 9
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "remaining": {
+      "zod": {
+        "name": "zod",
+        "severity": "high",
+        "isDirect": true,
+        "via": [
+          {
+            "source": 1243066,
+            "name": "zod",
+            "dependency": "zod",
+            "title": "Zod can exhaust memory while validating oversized constrained collections",
+            "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+            "severity": "high",
+            "cwe": [
+              "CWE-770"
+            ],
+            "cvss": {
+              "score": 7.5,
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": "<4.6.6"
+          }
+        ],
+        "effects": [],
+        "range": "<4.6.6",
+        "nodes": [
+          "node_modules/zod"
+        ],
+        "fixAvailable": {
+          "name": "zod",
+          "version": "4.6.7",
+          "isSemVerMajor": true
+        }
+      }
+    }
+  },
+  "assets": {
+    "screenshots": "El usuario confirmó que son ficticios y autorizados el 10/12/2026"
+  },
+  "limitations": [
+    "INP de campo no disponible",
+    "No certificación WCAG",
+    "Correos externos solo con mocks",
+    "Producción no actualizada"
+  ]
+}

@@ -17,6 +17,8 @@ import { productSlides } from "@/lib/product-slides"
 import { cn } from "@/lib/utils"
 import Header from "./_header"
 import ContactSection from "./_contact-section"
+import { ConversionObserver } from "@/components/conversion-observer"
+import { PrivacyNote } from "@/components/privacy-note"
 
 const navLinks = [
   { label: "Plataforma", href: "#plataforma" },
@@ -84,23 +86,23 @@ function FeaturesSection() {
 
 function CommunitySection() {
   const roles = [
-    { icon: LayoutDashboard, role: "Directivos", text: "Reuní la información de tu institución para gestionar y decidir." },
-    { icon: BookOpen, role: "Docentes", text: "Organizá tus tareas diarias y acompañá el progreso de tus alumnos." },
-    { icon: UserCheck, role: "Preceptores", text: "Consultá la asistencia y la convivencia para acompañar cada curso." },
-    { icon: Users, role: "Familias", text: "Seguí la información escolar y mantené una comunicación cercana." },
-    { icon: GraduationCap, role: "Alumnos", text: "Consultá tus notas, asistencias y comunicados desde un solo lugar." },
+    { icon: LayoutDashboard, role: "Directivos", text: "Una visión integral para gestionar y tomar decisiones." },
+    { icon: BookOpen, role: "Docentes", text: "Organizá tus tareas y acompañá el progreso académico." },
+    { icon: UserCheck, role: "Preceptores", text: "Gestioná la asistencia y la convivencia escolar." },
+    { icon: Users, role: "Familias", text: "Información escolar y comunicación más cercana." },
+    { icon: GraduationCap, role: "Alumnos", text: "Tus notas, asistencias y comunicados en un solo lugar." },
   ]
   const renderRoleCard = (item: typeof roles[number]) => (
     <article key={item.role} className={cn(
-      "min-w-0 rounded-2xl border border-brand-white/10 bg-background/[0.06] p-7 transition-colors hover:bg-background/[0.1] sm:col-span-2 sm:p-8",
+      "min-w-0 rounded-2xl border border-brand-white/10 bg-background/[0.06] p-5 transition-colors hover:bg-background/[0.1] sm:col-span-2",
       item.role === "Familias" && "sm:col-start-2",
       item.role === "Alumnos" && "sm:col-start-4",
     )}>
       <span className="grid size-12 place-items-center rounded-2xl border border-brand-white/10 bg-brand-blue/15 text-brand-pale" aria-hidden="true">
         <item.icon className="size-6" />
       </span>
-      <h3 className="mt-6 text-xl font-bold leading-7 text-primary-foreground">{item.role}</h3>
-      <p className="mt-3 leading-7 text-brand-pale">{item.text}</p>
+      <h3 className="mt-4 text-xl font-bold leading-7 text-primary-foreground">{item.role}</h3>
+      <p className="mt-2 leading-6 text-brand-pale">{item.text}</p>
     </article>
   )
   return (
@@ -176,7 +178,7 @@ function FAQSection() {
 }
 
 function Footer() {
-  return <footer className="border-t border-border bg-background"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between"><div className="flex items-center gap-3"><Image src={iconColor} alt="Alumnix" className="size-11 object-contain" /><div><p className="font-bold text-foreground">Alumnix</p><p className="text-xs text-muted-foreground">Gestión escolar conectada</p></div></div><nav className="flex flex-wrap gap-x-6 gap-y-3">{navLinks.map((link) => <a key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-primary">{link.label}</a>)}</nav><p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Alumnix</p></div></footer>
+  return <footer className="border-t border-border bg-background"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between"><div className="flex items-center gap-3"><Image src={iconColor} alt="Alumnix" className="size-11 object-contain" /><div><p className="font-bold text-foreground">Alumnix</p><p className="text-xs text-muted-foreground">Tu colegio digital.</p></div></div><nav className="flex flex-wrap gap-x-6 gap-y-3">{navLinks.map((link) => <a key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-primary">{link.label}</a>)}</nav><p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Alumnix</p><PrivacyNote footer /></div></footer>
 }
 
 const faqJsonLd = {
@@ -193,8 +195,9 @@ export default function AlumnixLandingPage() {
   return (
     <div className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <ConversionObserver />
       <Header />
-      <main><HeroSection /><FeaturesSection /><BrandDifferenceSection /><CommunitySection /><SecuritySection /><StepsSection /><BrandPhilosophySection /><FAQSection /><ContactSection /></main>
+      <main id="contenido" tabIndex={-1}><HeroSection /><FeaturesSection /><BrandDifferenceSection /><CommunitySection /><SecuritySection /><StepsSection /><BrandPhilosophySection /><FAQSection /><ContactSection /></main>
       <Footer />
     </div>
   )
