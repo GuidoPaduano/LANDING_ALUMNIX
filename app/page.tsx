@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import iconColor from "@/imagenes/04_Isotipo_Color.svg"
 import { BrandMark } from "@/components/brand-mark"
 import { ProductShowcase } from "@/components/product-showcase"
-import { SecurityIllustration } from "@/components/security-illustration"
+import { SecurityCore } from "@/components/security-core"
 import { productSlides } from "@/lib/product-slides"
 import { cn } from "@/lib/utils"
 import Header from "./_header"
@@ -122,7 +122,7 @@ function SecuritySection() {
   const checks = ["Accesos diferenciados por rol", "Conexiones protegidas", "Registro de actividad", "Respaldo periódico de datos"]
   return (
     <section id="seguridad" className="bg-secondary py-20 sm:py-28"><div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20">
-      <SecurityIllustration />
+      <SecurityCore />
       <div><p className="eyebrow">Seguridad desde el diseño</p><h2 className="section-title mt-4">La información de tu escuela, cuidada todos los días.</h2><p className="mt-6 text-lg leading-8 text-muted-foreground">El acceso a datos sensibles requiere control y trazabilidad. Alumnix organiza los permisos y protege cada interacción dentro de la plataforma.</p><div className="mt-8 grid gap-3 sm:grid-cols-2">{checks.map((item) => <div key={item} className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent"><Check className="size-4 text-primary" /></span><span className="text-sm font-bold text-foreground">{item}</span></div>)}</div></div>
     </div></section>
   )
