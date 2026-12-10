@@ -68,6 +68,8 @@ Inter es la familia principal de toda la interfaz de la landing, incluidos boton
 
 Las tarjetas de roles comparten un único renderizado: padding de 28 px (32 px desde `sm`), ícono en superficie de 48 px, título de 20 px en Bold y descripción de 16 px con interlineado de 28 px. Separar ícono/título por 24 px y título/texto por 12 px. Mantener descripciones de extensión similar, sin truncarlas ni fijar alturas que puedan cortar el contenido. Igualar las filas según su contenido con `auto-rows-fr`. Conservar tres roles arriba y dos centrados abajo desde `sm`, usando una cuadrícula de seis columnas con dos columnas por tarjeta para mantener anchos iguales; presentar el texto introductorio junto a las tarjetas desde `xl` para evitar comprimirlas en tablets.
 
+La sección de seguridad usa `components/security-illustration.tsx`: una composición plana sobre azul tinta, con el logotipo invertido original, la X blanca original mediante `BrandMark` y un esquema de los cinco roles existentes. Identificarla como “Esquema conceptual de accesos por rol.”; no simular una interfaz real, certificaciones, métricas ni estados de seguridad. El recurso es estático y no interactivo, conserva las proporciones de los SVG y no incorpora animaciones ni degradados. Mantener el título, la descripción y los cuatro puntos existentes de la sección.
+
 ## Isotipo X y logotipo
 
 Usar exclusivamente `04_Isotipo_Color.svg` y `06_Isotipo_Blanco.svg` desde `BrandMark`. El encabezado usa el logotipo vectorial `07_Logotipo_Reducido_Sin_Eslogan.svg`; no reconstruir su tipografía. La vista previa y el pie usan el isotipo original a color como imagen de marca.
