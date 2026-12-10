@@ -135,10 +135,19 @@ function StepsSection() {
   )
 }
 
+const landingFaqs = [
+  ["¿Cuánto tarda en implementarse?", "El plazo depende de la información a configurar y de las necesidades de tu institución. En la demo revisamos cómo trabaja tu equipo para definir las etapas de una implementación acompañada."],
+  ["¿Se adapta a la forma de trabajo de nuestra institución?", "La puesta en marcha contempla la configuración de cursos, usuarios y permisos. Revisamos cómo trabaja tu equipo y, en la demo, podés conocer cómo se aplica Alumnix a la organización de tu institución."],
+  ["¿Funciona en celulares?", "Sí. Podés acceder desde celulares, tablets y computadoras con conexión a internet y un navegador actualizado, sin depender de un único dispositivo."],
+  ["¿Cada usuario tiene su propio acceso?", "Sí. Directivos, docentes, preceptores, familias y alumnos ingresan con usuarios individuales y permisos acordes a su rol, para acceder a la información que les corresponde."],
+  ["¿Qué soporte recibe la escuela?", "El equipo de Alumnix acompaña la configuración inicial, capacita a los usuarios y brinda soporte durante la implementación. Consultanos por el acompañamiento que necesita tu institución."],
+  ["¿Se pueden cargar notas, asistencias y comunicados en un solo lugar?", "Sí. Alumnix reúne calificaciones, asistencia y comunicación institucional en una misma plataforma. Cada integrante accede a las herramientas y la información que corresponden a su rol."],
+  ["¿Cómo se protegen los datos?", "El acceso se organiza mediante usuarios individuales y permisos por rol, con conexiones protegidas. Así, cada integrante consulta la información que le corresponde dentro de la plataforma."],
+] as const
+
 function FAQSection() {
-  const faqs = [["¿Alumnix funciona en celulares?", "Sí. La plataforma se adapta a celulares, tablets y computadoras para que cada usuario pueda acceder desde el dispositivo que utiliza habitualmente."], ["¿Qué necesita la escuela para usarlo?", "Solo una conexión a internet y un navegador actualizado. El equipo de Alumnix acompaña la configuración inicial y la puesta en marcha."], ["¿Cada persona tiene su propio acceso?", "Sí. Directivos, docentes, preceptores, familias y alumnos ingresan con usuarios individuales y permisos acordes a su rol."]]
   return (
-    <section id="faq" className="scroll-mt-18 bg-secondary py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><p className="eyebrow">Preguntas frecuentes</p><h2 className="section-title mt-4">Lo que necesitás saber.</h2><p className="mt-5 leading-7 text-muted-foreground">Si tenés otra consulta, escribinos y te ayudamos.</p></div><Accordion type="single" collapsible className="space-y-3">{faqs.map(([question, answer], index) => <AccordionItem key={question} value={`item-${index}`} className="rounded-2xl border border-border bg-background px-5"><AccordionTrigger className="py-5 text-left font-bold text-foreground hover:no-underline">{question}</AccordionTrigger><AccordionContent className="pb-5 leading-7 text-muted-foreground">{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+    <section id="faq" className="scroll-mt-18 bg-secondary py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><p className="eyebrow">Preguntas frecuentes</p><h2 className="section-title mt-4">Lo que necesitás saber.</h2><p className="mt-5 leading-7 text-muted-foreground">Si tenés otra consulta, escribinos y te ayudamos.</p></div><Accordion type="single" collapsible className="space-y-3">{landingFaqs.map(([question, answer], index) => <AccordionItem key={question} value={`item-${index}`} className="rounded-2xl border border-border bg-background px-5"><AccordionTrigger className="py-5 text-left font-bold text-foreground hover:no-underline">{question}</AccordionTrigger><AccordionContent className="pb-5 leading-7 text-muted-foreground">{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
   )
 }
 
@@ -149,32 +158,11 @@ function Footer() {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "¿Alumnix funciona en celulares?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. La plataforma se adapta a celulares, tablets y computadoras para que cada usuario pueda acceder desde el dispositivo que utiliza habitualmente.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Qué necesita la escuela para usarlo?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Solo una conexión a internet y un navegador actualizado. El equipo de Alumnix acompaña la configuración inicial y la puesta en marcha.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Cada persona tiene su propio acceso?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. Directivos, docentes, preceptores, familias y alumnos ingresan con usuarios individuales y permisos acordes a su rol.",
-      },
-    },
-  ],
+  mainEntity: landingFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 }
 
 export default function AlumnixLandingPage() {
