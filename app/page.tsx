@@ -136,18 +136,43 @@ function StepsSection() {
 }
 
 const landingFaqs = [
-  ["¿Cuánto tarda en implementarse?", "El plazo depende de la información a configurar y de las necesidades de tu institución. En la demo revisamos cómo trabaja tu equipo para definir las etapas de una implementación acompañada."],
-  ["¿Se adapta a la forma de trabajo de nuestra institución?", "La puesta en marcha contempla la configuración de cursos, usuarios y permisos. Revisamos cómo trabaja tu equipo y, en la demo, podés conocer cómo se aplica Alumnix a la organización de tu institución."],
-  ["¿Funciona en celulares?", "Sí. Podés acceder desde celulares, tablets y computadoras con conexión a internet y un navegador actualizado, sin depender de un único dispositivo."],
-  ["¿Cada usuario tiene su propio acceso?", "Sí. Directivos, docentes, preceptores, familias y alumnos ingresan con usuarios individuales y permisos acordes a su rol, para acceder a la información que les corresponde."],
-  ["¿Qué soporte recibe la escuela?", "El equipo de Alumnix acompaña la configuración inicial, capacita a los usuarios y brinda soporte durante la implementación. Consultanos por el acompañamiento que necesita tu institución."],
-  ["¿Se pueden cargar notas, asistencias y comunicados en un solo lugar?", "Sí. Alumnix reúne calificaciones, asistencia y comunicación institucional en una misma plataforma. Cada integrante accede a las herramientas y la información que corresponden a su rol."],
-  ["¿Cómo se protegen los datos?", "El acceso se organiza mediante usuarios individuales y permisos por rol, con conexiones protegidas. Así, cada integrante consulta la información que le corresponde dentro de la plataforma."],
+  ["¿Cuánto tiempo lleva implementar Alumnix?", "El tiempo de implementación depende del tamaño y las necesidades de cada institución. Nuestro equipo te acompaña durante la configuración inicial, la preparación de usuarios y cursos, y la capacitación del personal para facilitar una puesta en marcha ordenada."],
+  ["¿Alumnix se adapta a la forma de trabajo de nuestra institución?", "Sí. Alumnix permite configurar cursos, usuarios, permisos e identidad visual de cada institución. Durante la implementación, conocemos tu dinámica de trabajo para ayudarte a incorporar la plataforma de manera organizada, respetando las particularidades de tu comunidad educativa."],
+  ["¿Alumnix funciona en celulares?", "Sí. Alumnix cuenta con un diseño adaptable que permite acceder desde computadoras, tablets y celulares. Podés utilizar la plataforma directamente desde el navegador, sin necesidad de instalar aplicaciones adicionales."],
+  ["¿Cada usuario tiene su propio acceso?", "Sí. Cada integrante de la comunidad educativa cuenta con su propio usuario y permisos diferenciados según su rol. Directivos, docentes, preceptores, familias y alumnos acceden a la información y las herramientas correspondientes a sus responsabilidades."],
+  ["¿Qué soporte recibe la institución?", "Nuestro equipo acompaña a la institución durante la configuración, la capacitación y la puesta en marcha de Alumnix. Buscamos que la incorporación de la tecnología sea una experiencia clara y sencilla para toda la comunidad educativa."],
+  ["¿Puedo gestionar notas, asistencias y comunicados desde un mismo lugar?", "Sí. Alumnix centraliza las calificaciones, asistencias, comunicaciones, eventos escolares y el seguimiento de los alumnos en una única plataforma. Esto facilita el acceso a la información y reduce la necesidad de utilizar herramientas separadas."],
+  ["¿Cómo se protege la información de nuestra institución?", "Alumnix organiza el acceso a la información mediante usuarios individuales y permisos diferenciados según cada rol. De esta manera, cada integrante de la comunidad educativa accede únicamente a la información que le corresponde."],
+  ["¿Qué necesita mi institución para utilizar Alumnix?", "Solo necesitás una conexión a internet y un dispositivo con navegador web. No es necesario instalar servidores ni adquirir equipamiento específico para comenzar a utilizar la plataforma."],
+  ["¿La plataforma puede tener el logo de nuestro colegio?", "Sí. Alumnix permite incorporar el nombre y el logotipo de tu institución, manteniendo su identidad dentro de la plataforma y ofreciendo una experiencia familiar para directivos, docentes, alumnos y familias."],
+  ["¿Cuánto cuesta Alumnix?", "Contactá a nuestro equipo para conocer una propuesta comercial acorde a las características y necesidades de tu institución. Podés solicitar una demostración para conocer la plataforma antes de tomar una decisión."],
+  ["¿Puedo conocer la plataforma antes de contratarla?", "Por supuesto. Podés solicitar una demostración personalizada para conocer las funcionalidades de Alumnix, resolver tus dudas y descubrir cómo la plataforma puede ayudar a tu institución."],
 ] as const
 
 function FAQSection() {
   return (
-    <section id="faq" className="scroll-mt-18 bg-secondary py-20 sm:py-28"><div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><p className="eyebrow">Preguntas frecuentes</p><h2 className="section-title mt-4">Lo que necesitás saber.</h2><p className="mt-5 leading-7 text-muted-foreground">Si tenés otra consulta, escribinos y te ayudamos.</p></div><Accordion type="single" collapsible className="space-y-3">{landingFaqs.map(([question, answer], index) => <AccordionItem key={question} value={`item-${index}`} className="rounded-2xl border border-border bg-background px-5"><AccordionTrigger className="py-5 text-left font-bold text-foreground hover:no-underline">{question}</AccordionTrigger><AccordionContent className="pb-5 leading-7 text-muted-foreground">{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+    <section id="faq" className="scroll-mt-18 bg-secondary py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+        <div>
+          <p className="eyebrow">Preguntas frecuentes</p>
+          <h2 className="section-title mt-4">Lo que necesitás saber.</h2>
+          <p className="mt-5 leading-7 text-muted-foreground">Si tenés otra consulta, escribinos y te ayudamos.</p>
+        </div>
+        <div className="min-w-0">
+          <Accordion type="single" collapsible className="space-y-3">
+            {landingFaqs.map(([question, answer], index) => (
+              <AccordionItem key={question} value={`item-${index}`} className="rounded-2xl border border-border bg-background px-5">
+                <AccordionTrigger className="gap-3 py-5 text-left font-bold text-foreground hover:no-underline">{question}</AccordionTrigger>
+                <AccordionContent className="pb-5 leading-7 text-muted-foreground">{answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <p className="mt-6 text-sm leading-6">
+            <a href="#contacto" className="font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary">¿Tenés otra consulta? Hablemos</a>
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
 
