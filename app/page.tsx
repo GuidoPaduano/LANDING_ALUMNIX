@@ -50,11 +50,11 @@ function HeroSection() {
 
 const features = [
   { icon: ClipboardCheck, title: "Asistencia simple", text: "Tomá asistencia por curso y consultá historiales individuales en segundos.", color: "bg-accent text-primary" },
-  { icon: GraduationCap, title: "Notas y boletines", text: "Cargá calificaciones, generá reportes y compartí el progreso académico.", color: "bg-accent text-primary" },
+  { icon: GraduationCap, title: "Notas y boletines", text: "Registrá calificaciones y compartí el progreso sin procesos manuales.", color: "bg-accent text-primary" },
   { icon: MessageSquareText, title: "Comunicación centralizada", text: "Conectá a directivos, docentes y familias desde un canal institucional.", color: "bg-accent text-primary" },
   { icon: CalendarDays, title: "Agenda escolar", text: "Organizá exámenes, entregas, actos y recordatorios por curso.", color: "bg-accent text-primary" },
   { icon: FileText, title: "Seguimiento integral", text: "Reuní observaciones, sanciones y documentación en un único perfil.", color: "bg-accent text-primary" },
-  { icon: BarChart3, title: "Información para decidir", text: "Visualizá indicadores clave y detectá situaciones que necesitan atención.", color: "bg-accent text-primary" },
+  { icon: BarChart3, title: "Información para decidir", text: "Visualizá indicadores clave y detectá situaciones que requieren seguimiento.", color: "bg-accent text-primary" },
 ]
 
 function FeaturesSection() {
