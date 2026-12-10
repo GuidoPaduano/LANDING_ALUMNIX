@@ -11,6 +11,8 @@ import iconColor from "@/imagenes/04_Isotipo_Color.svg"
 import { BrandMark } from "@/components/brand-mark"
 import { ProductShowcase } from "@/components/product-showcase"
 import { SecurityCore } from "@/components/security-core"
+import { BrandDifferenceSection } from "@/components/brand-difference-section"
+import { BrandPhilosophySection } from "@/components/brand-philosophy-section"
 import { productSlides } from "@/lib/product-slides"
 import { cn } from "@/lib/utils"
 import Header from "./_header"
@@ -192,7 +194,7 @@ export default function AlumnixLandingPage() {
     <div className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Header />
-      <main><HeroSection /><FeaturesSection /><CommunitySection /><SecuritySection /><StepsSection /><FAQSection /><ContactSection /></main>
+      <main><HeroSection /><FeaturesSection /><BrandDifferenceSection /><CommunitySection /><SecuritySection /><StepsSection /><BrandPhilosophySection /><FAQSection /><ContactSection /></main>
       <Footer />
     </div>
   )

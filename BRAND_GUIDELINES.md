@@ -4,7 +4,7 @@
 
 Alumnix es una empresa tecnológica SaaS para instituciones educativas. La landing se dirige principalmente a directivos, propietarios y representantes legales. Su identidad debe transmitir innovación, confianza, simplicidad, profesionalismo y cercanía con la comunidad educativa.
 
-La primera etapa consolidó el sistema visual y fue aprobada visualmente. La etapa 2 optimiza el contenido del Hero y prepara la presentación del producto en escritorio y móvil. Conserva las secciones, su orden, la estructura de dos columnas del Hero, el fondo azul hielo, BrandMark, las rutas y el comportamiento del formulario. No incorpora funcionalidades, estadísticas ni testimonios. La aplicación de gestión escolar y el backend quedan fuera del alcance.
+La primera etapa consolidó el sistema visual y la segunda optimizó el Hero y la presentación del producto. La etapa 3 agrega exclusivamente el diferencial después de funcionalidades y el bloque de filosofía después de implementación y antes de FAQ. Conserva el Hero, el carrusel, las funcionalidades, comunidad, seguridad, FAQ, rutas y formulario. No incorpora funcionalidades nuevas, estadísticas ni testimonios. La aplicación de gestión escolar y el backend quedan fuera del alcance.
 
 ## Fuente de verdad y arquitectura
 
@@ -110,7 +110,7 @@ No modificar backend, base de datos, integraciones Zoho/Resend, contratos del fo
 
 Antes de entregar cambios ejecutar `npm run lint`, `npm run typecheck` y `npm run build`. En pruebas del formulario, usar un servicio local simulado o verificar el error de servicio sin configuración; no enviar solicitudes de prueba a destinatarios reales.
 
-No agregar nuevas secciones comerciales ni modificar la imagen social generada por `app/opengraph-image.tsx` durante la etapa 2. Esta última conserva su implementación previa y no forma parte de los estilos del documento HTML. No desplegar a producción sin una autorización posterior.
+La etapa 3 autoriza únicamente las dos nuevas secciones descritas abajo. No agregar prueba social, testimonios, logos de clientes, estadísticas ni placeholders para esos recursos. No modificar `app/opengraph-image.tsx`. No desplegar la etapa 3 a producción sin una autorización posterior.
 
 ## Hero y presentación del producto: etapa 2
 
@@ -154,3 +154,13 @@ Usar PNG o WebP, interfaz nítida, una pantalla por archivo y sin barras del nav
 Cuando llegue la captura móvil, importarla en `lib/product-slides.ts` y agregar `mobile: { src: mobile, alt: "Descripción de la vista móvil real recibida" }` a la diapositiva correspondiente.
 
 El componente usa `next/image`, ancho responsive, marcos discretos y una vista móvil opcional superpuesta dentro del contenedor. No agrega dependencias. Revisar nuevamente la composición con las capturas definitivas en 320, 390, 768, 1024, 1440 y 1920 px, especialmente si su relación de aspecto difiere de la recomendada.
+
+
+## Diferenciación y filosofía: etapa 3
+
+- `components/brand-difference-section.tsx`: composición editorial sobre blanco, con la etiqueta “El diferencial Alumnix”, titular compacto con la segunda frase azul eléctrico, descripción y tres argumentos numerados. Usar separadores finos, sin repetir la cuadrícula de funcionalidades.
+- `components/personalization-preview.tsx`: demostración ilustrativa basada en la estructura del panel real de directivos (navegación lateral, encabezado, próximos eventos y últimos mensajes). Permite seleccionar tres identidades ficticias: Instituto Horizonte, Colegio del Sur y Escuela Río Claro. Sus emblemas son monogramas de ejemplo creados con texto y CSS, no logos de clientes ni variaciones del logo de Alumnix. Solo cambian nombre, emblema y colores; no presentar métricas ni capacidades nuevas.
+- Identificar la vista con “Representación ilustrativa de personalización. Las tres instituciones son ficticias.” Mantener esa leyenda visible. Las selecciones son botones nativos con `aria-pressed`, foco visible y anuncio discreto del nombre elegido. No usar avance automático; las transiciones de color respetan la reducción de movimiento global. Usar exclusivamente la paleta corporativa y mantener contraste en las tres variantes.
+- `components/brand-philosophy-section.tsx`: bloque editorial de altura moderada, fondo azul tinta, título blanco y acentos verdes. Mantener los textos aprobados y usar la X blanca original mediante `BrandMark`, estática, con transparencia y recorte desde el contenedor. Sin tarjetas ni iconografía decorativa.
+- Insertar únicamente `<BrandDifferenceSection />` entre funcionalidades y comunidad, y `<BrandPhilosophySection />` entre implementación y FAQ. Las secciones existentes y los recursos originales deben conservarse intactos.
+- Esta etapa se prepara y valida localmente; realizar push a la rama de producción o despliegue únicamente con autorización posterior del usuario.
