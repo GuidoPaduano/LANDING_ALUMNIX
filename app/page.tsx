@@ -12,6 +12,7 @@ import iconColor from "@/imagenes/04_Isotipo_Color.svg"
 import { BrandMark } from "@/components/brand-mark"
 import { ProductShowcase } from "@/components/product-showcase"
 import { productSlides } from "@/lib/product-slides"
+import { cn } from "@/lib/utils"
 import Header from "./_header"
 import ContactSection from "./_contact-section"
 
@@ -81,18 +82,38 @@ function FeaturesSection() {
 
 function CommunitySection() {
   const roles = [
-    { icon: LayoutDashboard, role: "Directivos", text: "Una visión completa para gestionar y tomar decisiones." },
-    { icon: BookOpen, role: "Docentes", text: "Herramientas ágiles para el trabajo de todos los días." },
-    { icon: UserCheck, role: "Preceptores", text: "Seguimiento claro de asistencia y convivencia." },
-    { icon: Users, role: "Familias", text: "Información disponible y comunicación más cercana." },
-    { icon: GraduationCap, role: "Alumnos", text: "Acceso a sus notas, asistencia y comunicados en un solo lugar." },
+    { icon: LayoutDashboard, role: "Directivos", text: "Reuní la información de tu institución para gestionar y decidir." },
+    { icon: BookOpen, role: "Docentes", text: "Organizá tus tareas diarias y acompañá el progreso de tus alumnos." },
+    { icon: UserCheck, role: "Preceptores", text: "Consultá la asistencia y la convivencia para acompañar cada curso." },
+    { icon: Users, role: "Familias", text: "Seguí la información escolar y mantené una comunicación cercana." },
+    { icon: GraduationCap, role: "Alumnos", text: "Consultá tus notas, asistencias y comunicados desde un solo lugar." },
   ]
+  const renderRoleCard = (item: typeof roles[number]) => (
+    <article key={item.role} className={cn(
+      "min-w-0 rounded-2xl border border-brand-white/10 bg-background/[0.06] p-7 transition-colors hover:bg-background/[0.1] sm:col-span-2 sm:p-8",
+      item.role === "Familias" && "sm:col-start-2",
+      item.role === "Alumnos" && "sm:col-start-4",
+    )}>
+      <span className="grid size-12 place-items-center rounded-2xl border border-brand-white/10 bg-brand-blue/15 text-brand-pale" aria-hidden="true">
+        <item.icon className="size-6" />
+      </span>
+      <h3 className="mt-6 text-xl font-bold leading-7 text-primary-foreground">{item.role}</h3>
+      <p className="mt-3 leading-7 text-brand-pale">{item.text}</p>
+    </article>
+  )
   return (
     <section id="comunidad" className="overflow-hidden bg-brand-ink py-20 text-primary-foreground sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8"><div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <div><p className="eyebrow !text-brand-pale">Una comunidad conectada</p><h2 className="section-title mt-4 !text-primary-foreground">Cada usuario ve exactamente lo que necesita.</h2><p className="mt-6 max-w-xl text-lg leading-8 text-brand-pale">Los permisos por rol hacen que la experiencia sea simple, segura y relevante para cada integrante de la institución.</p><Button asChild variant="outline" className="mt-8 h-12 rounded-full border-brand-white/20 bg-background/5 px-6 text-primary-foreground hover:bg-brand-white hover:text-brand-ink"><a href="#contacto">Ver Alumnix en acción <ArrowRight /></a></Button></div>
-        <div className="space-y-4"><div className="grid gap-4 sm:grid-cols-3">{roles.slice(0, 3).map((item) => <article key={item.role} className="rounded-2xl border border-brand-white/10 bg-background/[0.06] p-6 backdrop-blur transition hover:bg-background/[0.1]"><span className="grid size-11 place-items-center rounded-2xl bg-brand-blue/15 text-brand-pale"><item.icon className="size-5" /></span><h3 className="mt-6 text-lg font-bold">{item.role}</h3><p className="mt-2 leading-6 text-brand-pale">{item.text}</p></article>)}</div><div className="grid gap-4 sm:grid-cols-2 sm:w-2/3 sm:mx-auto">{roles.slice(3).map((item) => <article key={item.role} className="rounded-2xl border border-brand-white/10 bg-background/[0.06] p-6 backdrop-blur transition hover:bg-background/[0.1]"><span className="grid size-11 place-items-center rounded-2xl bg-brand-blue/15 text-brand-pale"><item.icon className="size-5" /></span><h3 className="mt-6 text-lg font-bold">{item.role}</h3><p className="mt-2 leading-6 text-brand-pale">{item.text}</p></article>)}</div></div>
-      </div></div>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-14 xl:grid-cols-[0.85fr_1.15fr] xl:items-center">
+          <div>
+            <p className="eyebrow !text-brand-pale">Una comunidad conectada</p>
+            <h2 className="section-title mt-4 !text-primary-foreground">Cada usuario ve exactamente lo que necesita.</h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-brand-pale">Los permisos por rol hacen que la experiencia sea simple, segura y relevante para cada integrante de la institución.</p>
+            <Button asChild variant="outline" className="mt-8 h-12 rounded-full border-brand-white/20 bg-background/5 px-6 text-primary-foreground hover:bg-brand-white hover:text-brand-ink"><a href="#contacto">Ver Alumnix en acción <ArrowRight /></a></Button>
+          </div>
+          <div className="grid auto-rows-fr gap-5 sm:grid-cols-6">{roles.map(renderRoleCard)}</div>
+        </div>
+      </div>
     </section>
   )
 }
