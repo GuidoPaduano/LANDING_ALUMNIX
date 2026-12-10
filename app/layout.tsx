@@ -1,7 +1,16 @@
 import React from "react"
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+
+const inter = localFont({
+  src: './fonts/InterVariable.woff2',
+  weight: '400 800',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-inter',
+})
 
 const siteUrl = "https://www.alumnix.com.ar"
 
@@ -80,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR" className={inter.variable}>
       <head>
         <script
           type="application/ld+json"
