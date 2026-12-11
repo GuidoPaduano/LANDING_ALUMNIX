@@ -113,3 +113,9 @@ Modificados:
 - No se enviaron correos reales, ni se validó producción, ni se hizo push/despliegue.
 
 Referencias de implementación del proveedor: [envío de correo Resend](https://resend.com/docs/api-reference/emails/send-email) e [idempotencia](https://resend.com/docs/dashboard/emails/idempotency-keys). Las claves del proveedor se conservan 24 h; eso no convierte la caché local del modo Django en una garantía distribuida.
+
+## Diagnóstico operativo del fallo de contacto
+
+La API conserva el mismo flujo y la respuesta pública genérica. `lib/contact-delivery.ts` registra `contact_delivery_failed` con un código cerrado: `django_url_missing`, `django_url_invalid`, `django_connection_failed`, `django_timeout`, `django_http_error`, `django_acknowledgement_missing`, `resend_configuration_missing` o `resend_delivery_failed`. Solo agrega el estado HTTP cuando existe; no registra contactos, payload, URL, claves, cuerpos ni mensajes de error del proveedor. Los errores de red dejan de perderse silenciosamente dentro del control de idempotencia. No se agregan reintentos ni envíos adicionales.
+
+Estos registros permiten distinguir configuración de Vercel, conexión y respuesta del backend en un intento autorizado. Un `django_http_error` con estado 502 indica rechazo del backend, pero requiere sus logs para determinar si lo causó Resend u otra dependencia. La confirmación sigue deshabilitada por defecto; no se modifica Railway, Celery, base de datos, Zoho ni Resend. La prueba del diagnóstico usa exclusivamente fetch simulado.

@@ -106,3 +106,34 @@ test('fallo de confirmación no reenvía un lead ya aceptado ni expone datos', a
     assert.equal(count,2); assert.deepEqual(warnings,['contact_confirmation_failed'])
   } finally { console.warn=oldWarn }
 })
+
+test('diagnóstico distingue configuración, conexión y respuesta Django sin registrar datos ni secretos', async () => {
+  const logs=[]; const originalError=console.error
+  console.error=(...args)=>logs.push(args)
+  let calls=0
+  try {
+    delete process.env.DJANGO_URL; delete process.env.NEXT_PUBLIC_DJANGO_URL
+    assert.equal((await POST(request())).status,502)
+    assert.equal(logs.at(-1)[1].reason,'django_url_missing')
+    process.env.DJANGO_URL='URL inválida privada'
+    assert.equal((await POST(request())).status,502)
+    assert.equal(logs.at(-1)[1].reason,'django_url_invalid')
+    process.env.DJANGO_URL='https://django.example.test'
+    for (const [mock,reason,status] of [
+      [async()=>{throw Error('clave y detalle privados')},'django_connection_failed',undefined],
+      [async()=>{throw new DOMException('detalle privado','TimeoutError')},'django_timeout',undefined],
+      [async()=>Response.json({detail:'detalle privado'},{status:502}),'django_http_error',502],
+      [async()=>new Response('respuesta privada'),'django_acknowledgement_missing',200],
+    ]) {
+      global.fetch=async(...args)=>{calls++;return mock(...args)}
+      assert.equal((await POST(request())).status,502)
+      assert.deepEqual(logs.at(-1),['contact_delivery_failed',{reason,...(status===undefined?{}:{status})}])
+    }
+    assert.equal(calls,4)
+    process.env.CONTACT_CONFIRMATION_ENABLED='true'
+    assert.equal((await POST(request())).status,502)
+    assert.equal(logs.at(-1)[1].reason,'resend_configuration_missing')
+    assert.equal(calls,4)
+    assert.doesNotMatch(JSON.stringify(logs),/privad|Ana|Escuela|demo@|https:|utm_|clave/)
+  } finally { console.error=originalError }
+})
