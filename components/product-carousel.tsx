@@ -119,6 +119,29 @@ export function ProductCarousel({ slides }: { slides: ProductSlide[] }) {
             <ArrowRight aria-hidden="true" />
           </Button>
         </div>
+        {slides.length > 1 && (
+          <div role="group" aria-label="Elegir captura" className="mt-1 flex flex-wrap justify-center">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.title}
+                type="button"
+                aria-label={`Ver captura: ${slide.title}`}
+                aria-controls={viewportId}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => carousel?.scrollTo(index)}
+                className="group grid size-11 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-2 rounded-full transition-[transform,background-color] duration-200 motion-reduce:transition-none",
+                    index === activeIndex ? "scale-150 bg-primary" : "bg-brand-slate group-hover:bg-primary",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       {expandedScreenshot && <ProductImageDialog screenshot={expandedScreenshot} onClose={() => setExpandedScreenshot(null)} openerRef={openerRef} />}
     </>

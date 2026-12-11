@@ -2,7 +2,7 @@ import Image from "next/image"
 import {
   ArrowRight, BarChart3, BookOpen, CalendarDays, Check,
   ClipboardCheck, FileText, GraduationCap,
-  LayoutDashboard, MessageSquareText, UserCheck, Users,
+  HandHelping, LayoutDashboard, MessageSquareText, UserCheck, Users,
 } from "lucide-react"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -14,7 +14,6 @@ import { SecurityCore } from "@/components/security-core"
 import { BrandDifferenceSection } from "@/components/brand-difference-section"
 import { BrandPhilosophySection } from "@/components/brand-philosophy-section"
 import { productSlides } from "@/lib/product-slides"
-import { cn } from "@/lib/utils"
 import Header from "./_header"
 import ContactSection from "./_contact-section"
 import { ConversionObserver } from "@/components/conversion-observer"
@@ -91,13 +90,10 @@ function CommunitySection() {
     { icon: UserCheck, role: "Preceptores", text: "Gestioná la asistencia y la convivencia escolar." },
     { icon: Users, role: "Familias", text: "Información escolar y comunicación más cercana." },
     { icon: GraduationCap, role: "Alumnos", text: "Tus notas, asistencias y comunicados en un solo lugar." },
+    { icon: HandHelping, role: "Maestra integradora", text: "Acompañá a los alumnos que necesitan apoyo adicional en su trayectoria escolar." },
   ]
   const renderRoleCard = (item: typeof roles[number]) => (
-    <article key={item.role} className={cn(
-      "min-w-0 rounded-2xl border border-brand-white/10 bg-background/[0.06] p-5 transition-colors hover:bg-background/[0.1] sm:col-span-2",
-      item.role === "Familias" && "sm:col-start-2",
-      item.role === "Alumnos" && "sm:col-start-4",
-    )}>
+    <article key={item.role} className="min-w-0 rounded-2xl border border-brand-white/10 bg-background/[0.06] p-5 transition-colors hover:bg-background/[0.1] sm:col-span-2">
       <span className="grid size-12 place-items-center rounded-2xl border border-brand-white/10 bg-brand-blue/15 text-brand-pale" aria-hidden="true">
         <item.icon className="size-6" />
       </span>

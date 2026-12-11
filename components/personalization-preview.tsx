@@ -108,7 +108,6 @@ export function PersonalizationPreview() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 text-xs leading-5 text-muted-foreground">Representación ilustrativa de personalización. Las instituciones, los eventos y los mensajes son ficticios.</figcaption>
     </figure>
   )
 }
