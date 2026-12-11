@@ -67,7 +67,10 @@ export function ProductCarousel({ slides }: { slides: ProductSlide[] }) {
               >
                 <div className={cn("relative", slide.mobile && "pb-12 pr-9 sm:pb-16 sm:pr-12")}>
                   <div className="overflow-hidden rounded-2xl border border-brand-ink/15 bg-brand-ink p-1.5 shadow-brand sm:rounded-3xl sm:p-2">
-                    <div className="relative aspect-[3420/1740] overflow-hidden rounded-xl bg-secondary">
+                    <div
+                      className="relative overflow-hidden rounded-xl bg-secondary"
+                      style={{ aspectRatio: `${slide.desktop.src.width} / ${slide.desktop.src.height}` }}
+                    >
                       <button
                         type="button"
                         className="absolute inset-0 cursor-zoom-in rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"

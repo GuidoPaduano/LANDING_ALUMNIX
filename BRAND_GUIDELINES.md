@@ -124,11 +124,11 @@ El Hero presenta la etiqueta “SOFTWARE DE GESTIÓN EDUCATIVA”, el titular �
 
 Cada captura se puede ampliar mediante el botón sobre la imagen. `components/product-image-dialog.tsx` usa el diálogo modal de Radix ya instalado: incluye título, cierre visible, cierre por Escape o clic fuera, bloqueo del fondo, foco contenido y devolución del foco a la captura que lo abrió. La imagen se ajusta a la ventana sin deformarse; “Acercar” permite verla a sus dimensiones originales y recorrerla con desplazamiento horizontal y vertical. Solo se carga la versión ampliada al abrirla. No agregar animaciones ni contadores visibles a esta vista. Las diapositivas inactivas son inertes para evitar que sus controles entren en la navegación por teclado.
 
-El marco de escritorio mantiene una proporción estable de 3420:1740; cada imagen se contiene completa, sin estirarla ni recortarla al navegar. Las imágenes de otra proporción conservan espacio de fondo azul hielo. Con una captura móvil real se activa el marco superpuesto para esa diapositiva. Sin captura móvil no se reserva espacio para el teléfono.
+El marco de escritorio adopta la proporción original de cada captura mediante sus dimensiones estáticas. La imagen se muestra completa, sin estirarla, recortarla ni dejar franjas entre la captura y el marco. La fila del carrusel reserva la altura de la captura más alta para mantener estables los controles al navegar. Con una captura móvil real se activa el marco superpuesto para esa diapositiva. Sin captura móvil no se reserva espacio para el teléfono.
 
 El carrusel activo usa exclusivamente las seis nuevas capturas `CAPTURA HORIZONTE…`, según la selección explícita del usuario. El orden es: Calificaciones; Inasistencias; Mensajes · Bandeja de entrada; Calendario; Portal de familias; Portal de alumnos. No incluir las vistas anteriores de lectura/respuesta, directivos o docentes, ni acceso. Las leyendas describen únicamente las vistas presentes.
 
-Se convierten a WebP sin pérdida, conservando los PNG originales intactos, sin recortes, reescalado ni deformaciones. Se verificó igualdad de píxeles entre cada PNG y su WebP. El marco conserva su proporción estable y `object-contain` muestra cada captura completa; las diferencias menores de proporción se resuelven con espacio de fondo.
+Se convierten a WebP sin pérdida, conservando los PNG originales intactos, sin recortes, reescalado ni deformaciones. Se verificó igualdad de píxeles entre cada PNG y su WebP. El marco usa la proporción de cada archivo y `object-contain` muestra cada captura completa, sin franjas de fondo alrededor de la imagen.
 
 | WebP activo en `imagenes/producto/` | PNG original en `imagenes/` | Dimensiones |
 | --- | --- | --- |
