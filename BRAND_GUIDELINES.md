@@ -126,7 +126,20 @@ Cada captura se puede ampliar mediante el botón sobre la imagen. `components/pr
 
 El marco de escritorio mantiene una proporción estable de 3420:1740; cada imagen se contiene completa, sin estirarla ni recortarla al navegar. Las imágenes de otra proporción conservan espacio de fondo azul hielo. Con una captura móvil real se activa el marco superpuesto para esa diapositiva. Sin captura móvil no se reserva espacio para el teléfono.
 
-El carrusel incluye nueve capturas de escritorio de `imagenes/producto/`, en WebP sin pérdida, conservando los originales intactos. El orden aprobado, con sus leyendas, es: Calificaciones; Inasistencias; Mensajes · Bandeja de entrada; Mensajes · Lectura; Mensajes · Respuesta; Calendario; Panel de directivos; Panel de docentes; Portal de familias. La pantalla de acceso queda excluida del carrusel por decisión del usuario. Las leyendas describen únicamente las vistas presentes.
+El carrusel activo usa exclusivamente las seis nuevas capturas `CAPTURA HORIZONTE…`, según la selección explícita del usuario. El orden es: Calificaciones; Inasistencias; Mensajes · Bandeja de entrada; Calendario; Portal de familias; Portal de alumnos. No incluir las vistas anteriores de lectura/respuesta, directivos o docentes, ni acceso. Las leyendas describen únicamente las vistas presentes.
+
+Se convierten a WebP sin pérdida, conservando los PNG originales intactos, sin recortes, reescalado ni deformaciones. Se verificó igualdad de píxeles entre cada PNG y su WebP. El marco conserva su proporción estable y `object-contain` muestra cada captura completa; las diferencias menores de proporción se resuelven con espacio de fondo.
+
+| WebP activo en `imagenes/producto/` | PNG original en `imagenes/` | Dimensiones |
+| --- | --- | --- |
+| `horizonte-calificaciones.webp` | `CAPTURA HORIZONTE NOTAS.png` | 3367 × 1735 |
+| `horizonte-inasistencias.webp` | `CAPTURA HORIZONTE INASISTENCIAS.png` | 3394 × 1741 |
+| `horizonte-mensajes.webp` | `CAPTURA HORIZONTE BANDEJA DE ENTRADA.png` | 3403 × 1743 |
+| `horizonte-calendario.webp` | `CAPTURA HORIZONTE CALENDARIO.png` | 3386 × 1772 |
+| `horizonte-familias.webp` | `CAPTURA HORIZONTE DASHBOARD PADRE.png` | 3389 × 1746 |
+| `horizonte-alumnos.webp` | `CAPTURA HORIZONTE DASHBOARD ALUMNO.png` | 3397 × 1767 |
+
+Las siguientes capturas antiguas se conservan como archivo y ya no están importadas por el carrusel:
 
 | Archivo WebP | Hora de la captura original del 09/12/2026 | Recorte original (x, y, ancho, alto) |
 | --- | --- | --- |
@@ -146,7 +159,7 @@ Requisitos de recursos:
 
 | Archivo propuesto | Contenido | Dimensiones recomendadas |
 | --- | --- | --- |
-| `imagenes/producto/alumnix-escritorio.webp` (integrado) | Panel de directivos real aportado por el usuario | 3420 × 1740 px; servido a tamaños responsive mediante Next |
+| `imagenes/producto/horizonte-*.webp` (integrados) | Las seis vistas Horizonte aportadas por el usuario | Dimensiones originales de la tabla anterior; servidas a tamaños responsive mediante Next |
 | `imagenes/producto/alumnix-movil.png` | Una vista móvil real, preferentemente del portal de familias | 390 × 844 px o superior manteniendo la proporción vertical; se recomienda 780 × 1688 px |
 
 Usar PNG o WebP, interfaz nítida, una pantalla por archivo y sin barras del navegador, escritorio del sistema operativo ni marcos de dispositivos añadidos. Mantener las proporciones originales; las dimensiones anteriores son recomendaciones, no una orden de deformar o recortar las capturas. Utilizar una institución de demostración con datos ficticios y sin información personal. No acceder ni modificar la aplicación de gestión escolar para obtenerlas.
